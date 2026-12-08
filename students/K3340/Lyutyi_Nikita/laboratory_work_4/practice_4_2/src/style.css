@@ -1,0 +1,59 @@
+:root {
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #242927;
+  background: #f4f6f3;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { margin: 0 0 1.5rem; }
+h2 { margin: 0; font-size: 1.25rem; }
+h3 { margin: 0 0 0.5rem; font-size: 1rem; }
+a { color: #235a48; }
+
+.shell { width: min(100% - 2rem, 64rem); margin-inline: auto; }
+.site-header { background: white; border-bottom: 1px solid #d6ddd8; }
+.site-title { font-weight: 700; }
+.header-content, .section-header, nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+.header-content { min-height: 4rem; padding-block: 0.75rem; }
+nav .router-link-active { font-weight: 700; text-underline-offset: 0.3em; }
+.page { padding-block: 2rem; }
+.warriors-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+section { padding: 1.25rem; background: white; border: 1px solid #d6ddd8; border-radius: 0.75rem; }
+form { margin-top: 1rem; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.form-fields { display: grid; gap: 0.9rem; }
+label { display: grid; gap: 0.3rem; }
+input, select, button { font: inherit; }
+input:not([type="checkbox"]), select, button {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid #829188;
+  border-radius: 0.35rem;
+}
+button { cursor: pointer; color: white; background: #235a48; border-color: #235a48; }
+button.secondary { color: #235a48; background: white; }
+button:disabled, fieldset:disabled button { cursor: default; opacity: 0.6; }
+.skill-options label { display: flex; align-items: baseline; }
+.warrior-list { margin: 1rem 0 0; padding: 0; list-style: none; }
+.warrior-list li { padding-block: 0.75rem; border-top: 1px solid #d6ddd8; overflow-wrap: anywhere; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 0.2rem 0.75rem; margin: 0; }
+dt { color: #4f5c55; }
+dd { margin: 0; }
+.error { color: #9c2c22; }
+
+@media (max-width: 43rem) {
+  .warriors-layout { grid-template-columns: 1fr; }
+}
