@@ -1,0 +1,58 @@
+html, body, .v-application { font-family: 'Rubik Variable', sans-serif; }
+html { min-width: 320px; }
+body { color: #172a35; }
+button, input, select, textarea { font-family: inherit; }
+.brand-name { min-width: 0; font-size: 1.05rem; font-weight: 750; margin-inline: 1rem; }
+.account-link { margin-left: auto; margin-right: .75rem; }
+.navigation .v-list { padding: .8rem; }
+.access-label { color: #54636e; font-size: .85rem; padding: 1rem 1.3rem; }
+.workspace { max-width: 1480px; margin-inline: auto; padding: 2rem clamp(1rem, 3vw, 2.75rem); }
+.unauthenticated { min-height: 100dvh; display: grid; align-items: center; padding: 1rem; }
+.auth-card { width: min(100%, 28rem); margin: 0 auto; padding: 2rem; }
+.auth-brand { color: #176951; font-size: .9rem; font-weight: 700; margin-bottom: .6rem; }
+h1, h2, h3 { line-height: 1.2; }
+h1 { font-size: clamp(1.7rem, 3.2vw, 2.2rem); }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1rem; }
+.page-head, .section-head, .action-row {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.page-head, .section-head { justify-content: space-between; }
+.page-head { margin: .55rem 0 1.35rem; }
+.section-head { margin-bottom: 1rem; }
+.panel { padding: 1.1rem; margin-bottom: 1rem; }
+.stack > * + * { margin-top: .9rem; }
+.filters, .fields-grid {
+  display: grid;
+  gap: .65rem 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  align-items: start;
+}
+.fields-grid > .wide { grid-column: 1 / -1; }
+.status { margin: 0 0 .85rem; }
+.dialog-card { padding: 1.2rem 1.3rem; }
+.dialog-card h2 { margin-bottom: 1.1rem; }
+.dialog-actions { justify-content: flex-end; margin-top: .5rem; }
+.table-panel { overflow: hidden; }
+.table-panel .v-table th { font-weight: 700; color: #49606e; white-space: nowrap; }
+.table-panel .v-table td { min-width: 6rem; overflow-wrap: anywhere; }
+.table-panel .v-table th, .table-panel .v-table td { padding-inline: .85rem; }
+.empty { padding: 1.25rem; color: #50636e; }
+.link { font-weight: 650; color: #176951; text-underline-offset: .15em; }
+.details { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .45rem 1rem; }
+.details dt { color: #50636e; }
+.details dd { overflow-wrap: anywhere; }
+.note { color: #50636e; margin-block: .6rem; }
+.summary { font-size: 1.1rem; }
+.back { display: inline-block; margin-bottom: .35rem; }
+@media (max-width: 600px) {
+  .workspace { padding-top: 1.2rem; }
+  .brand-name { font-size: .9rem; margin-inline: .25rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .account-link { max-width: 40%; }
+  .account-link .v-btn__content { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .details { grid-template-columns: 1fr; gap: .15rem; }
+  .details dd { margin-bottom: .5rem; }
+}

@@ -73,6 +73,40 @@ class AgencyApiTests(TestCase):
         self.client.force_authenticate(self.reader)
         self.assertEqual(self.client.get("/api/advertisers/").status_code, 200)
         self.assertEqual(self.client.post("/api/advertisers/", {"name": "Новый"}).status_code, 403)
+        self.assertEqual(self.client.delete(f"/api/requests/{self.req.pk}/").status_code, 403)
+
+    def test_access_reports_current_users_write_permission(self):
+        self.assertEqual(self.client.get("/api/access/").data, {"can_write": True})
+        self.client.force_authenticate(self.reader)
+        self.assertEqual(self.client.get("/api/access/").data, {"can_write": False})
+        self.client.force_authenticate(user=None)
+        self.assertEqual(self.client.get("/api/access/").status_code, 401)
+
+    def test_request_summary_with_and_without_documents(self):
+        url = f"/api/requests/{self.req.pk}/"
+        detail = self.client.get(url).data
+        self.assertEqual(detail["status"], "new")
+        self.assertIsNone(detail["contract_id"])
+        self.assertIsNone(detail["payment_order_id"])
+        self.assertEqual(detail["total"], "0.02")
+        self.assertEqual([work["cost"] for work in detail["works"]], ["0.01", "0.01"])
+
+        contract = self.client.post("/api/contracts/", {
+            "request": self.req.pk, "contract_number": "C-SUMMARY", "signed_at": str(timezone.localdate()),
+        }).data
+        self.assertEqual(self.client.get(url).data["status"], "contracted")
+        order = self.client.post("/api/payment-orders/", {
+            "contract": contract["id"], "document_number": "P-SUMMARY", "issued_at": str(timezone.localdate()),
+        }).data
+        self.assertEqual(self.client.get(url).data["status"], "awaiting_payment")
+        response = self.client.post(f"/api/payment-orders/{order['id']}/mark-paid/", {"paid_at": str(timezone.localdate())})
+        self.assertEqual(response.status_code, 200)
+        listed = self.client.get("/api/requests/").data
+        summary = (listed if isinstance(listed, list) else listed["results"])[0]
+        self.assertEqual(summary["status"], "completed")
+        self.assertEqual(summary["total"], "0.02")
+        self.assertEqual(summary["contract_id"], contract["id"])
+        self.assertEqual(summary["payment_order_id"], order["id"])
 
     def test_nested_one_to_many(self):
         response = self.client.get(f"/api/advertisers/{self.advertiser.pk}/")
@@ -222,8 +256,47 @@ class AgencyApiTests(TestCase):
         })
         self.assertEqual(good.status_code, 200, good.data)
         self.assertTrue(good.data["is_paid"])
-        delete = self.client.delete(f"/api/payment-orders/{invoice_id}/")
-        self.assertEqual(delete.status_code, 400)
+
+    def test_delete_paid_order_contract_and_request_in_order(self):
+        contract_id, invoice_id = self.test_contract_and_invoice()
+        request_url = f"/api/requests/{self.req.pk}/"
+        contract_url = f"/api/contracts/{contract_id}/"
+        order_url = f"/api/payment-orders/{invoice_id}/"
+        paid = self.client.post(order_url + "mark-paid/", {"paid_at": str(timezone.localdate())})
+        self.assertEqual(paid.status_code, 200, paid.data)
+        self.assertEqual(self.client.get(request_url).data["status"], "completed")
+
+        self.assertEqual(self.client.delete(request_url).status_code, 400)
+        self.assertEqual(self.client.delete(contract_url).status_code, 400)
+        self.assertEqual(self.client.delete(order_url).status_code, 204)
+        self.assertEqual(self.client.get(request_url).data["status"], "contracted")
+        self.assertEqual(self.client.get("/api/reports/completed-works/").data, [])
+
+        self.assertEqual(self.client.delete(contract_url).status_code, 204)
+        self.assertEqual(self.client.get(request_url).data["status"], "new")
+        self.assertEqual(self.client.delete(request_url).status_code, 204)
+        self.assertFalse(RequestWork.objects.filter(request_id=self.req.pk).exists())
+
+    def test_staff_can_clear_payment_without_deleting_order(self):
+        _, invoice_id = self.test_contract_and_invoice()
+        order_url = f"/api/payment-orders/{invoice_id}/"
+        request_url = f"/api/requests/{self.req.pk}/"
+        paid = {"paid_at": str(timezone.localdate())}
+        self.assertEqual(self.client.post(order_url + "mark-paid/", paid).status_code, 200)
+
+        self.client.force_authenticate(self.reader)
+        self.assertEqual(self.client.post(order_url + "unmark-paid/").status_code, 403)
+        self.client.force_authenticate(self.staff)
+        for _ in range(2):
+            response = self.client.post(order_url + "unmark-paid/")
+            self.assertEqual(response.status_code, 200, response.data)
+            self.assertIsNone(response.data["paid_at"])
+            self.assertFalse(response.data["is_paid"])
+
+        self.assertEqual(self.client.get(order_url).status_code, 200)
+        self.assertEqual(self.client.get(request_url).data["status"], "awaiting_payment")
+        self.assertEqual(self.client.get("/api/reports/completed-works/").data, [])
+        self.assertEqual(self.client.post(order_url + "mark-paid/", paid).status_code, 200)
 
     def test_analytics(self):
         _, invoice_id = self.test_contract_and_invoice()

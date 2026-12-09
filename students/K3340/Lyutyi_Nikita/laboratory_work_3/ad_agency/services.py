@@ -2,7 +2,7 @@ from decimal import Decimal, ROUND_HALF_UP
 
 from django.db import transaction
 from django.utils import timezone
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import NotFound, ValidationError
 
 from .models import AdvertisingRequest, Contract, PaymentOrder, RequestWork
 
@@ -16,13 +16,20 @@ def line_total(work):
 
 def request_total(request_id):
     works = RequestWork.objects.filter(request_id=request_id).only("quantity", "agreed_unit_price")
+    return works_total(works)
+
+
+def works_total(works):
     return sum((line_total(work) for work in works), Decimal("0.00"))
 
 
 def lock_requests(*ids):
     """Одинаковый порядок блокировки строк снижает вероятность deadlock."""
     keys = sorted(set(pk for pk in ids if pk is not None))
-    return list(AdvertisingRequest.objects.select_for_update().filter(pk__in=keys).order_by("pk"))
+    requests = list(AdvertisingRequest.objects.select_for_update().filter(pk__in=keys).order_by("pk"))
+    if len(requests) != len(keys):
+        raise NotFound("Заявка не найдена.")
+    return requests
 
 
 def require_editable(request_id):
@@ -47,11 +54,6 @@ def validate_payment(contract, issued_at):
     if total <= 0:
         raise ValidationError("Сумма платёжного поручения должна быть положительной.")
     return total
-
-
-def refuse_paid_delete(order):
-    if order.paid_at is not None:
-        raise ValidationError("Оплаченное платёжное поручение удалять нельзя.")
 
 
 def has_payment(request_id):

@@ -5,7 +5,7 @@ from . import reports
 from .views import (
     AdvertiserViewSet, AdvertisingRequestViewSet, AdvertisingServiceViewSet,
     ContractViewSet, EmployeeViewSet, MaterialUsageNormViewSet,
-    MaterialViewSet, PaymentOrderViewSet, RequestWorkViewSet, ServiceCategoryViewSet,
+    MaterialViewSet, PaymentOrderViewSet, RequestWorkViewSet, ServiceCategoryViewSet, access,
 )
 
 router = DefaultRouter()
@@ -22,6 +22,7 @@ router.register("payment-orders", PaymentOrderViewSet)
 
 urlpatterns = [
     path("", include(router.urls)),
+    path("access/", access),
     path("reports/completed-works/", reports.completed_works),
     path("reports/payment-orders/", reports.payment_orders),
     path("reports/services/", reports.services_catalog),

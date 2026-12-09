@@ -1,8 +1,11 @@
 from django.db import transaction
+from django.db.models import Prefetch
 from django.db.models.deletion import ProtectedError
 from django.shortcuts import get_object_or_404
+from drf_spectacular.utils import extend_schema
 from rest_framework import serializers, status, viewsets
-from rest_framework.decorators import action
+from rest_framework.decorators import action, api_view, permission_classes
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 
 from .models import (
@@ -11,16 +14,22 @@ from .models import (
 )
 from .permissions import StaffWritePermission
 from .serializers import (
-    AdvertiserDetailSerializer, AdvertiserSerializer, AdvertisingRequestNestedSerializer,
-    AdvertisingRequestSerializer, AdvertisingServiceDetailSerializer,
+    AccessSerializer, AdvertiserDetailSerializer, AdvertiserSerializer, AdvertisingRequestNestedSerializer,
+    AdvertisingRequestSerializer, AdvertisingRequestSummarySerializer, AdvertisingServiceDetailSerializer,
     AdvertisingServiceSerializer, ContractSerializer, EmployeeSerializer,
     MarkPaidSerializer, MaterialSerializer, MaterialUsageNormSerializer,
     PaymentOrderSerializer, RequestWorkSerializer, ServiceCategorySerializer,
 )
 from .services import (
     lock_requests, require_editable, validate_contract, validate_payment,
-    refuse_paid_delete,
 )
+
+
+@extend_schema(responses=AccessSerializer)
+@api_view(["GET"])
+@permission_classes([IsAuthenticated])
+def access(request):
+    return Response({"can_write": request.user.is_staff})
 
 
 class StaffModelViewSet(viewsets.ModelViewSet):
@@ -119,11 +128,20 @@ class AdvertisingRequestViewSet(StaffModelViewSet):
     ordering_fields = ["submitted_at", "pk"]
 
     def get_serializer_class(self):
-        return AdvertisingRequestNestedSerializer if self.action == "retrieve" else AdvertisingRequestSerializer
+        if self.action == "retrieve":
+            return AdvertisingRequestNestedSerializer
+        if self.action == "list":
+            return AdvertisingRequestSummarySerializer
+        return AdvertisingRequestSerializer
 
     def get_queryset(self):
         qs = super().get_queryset()
-        return qs.prefetch_related("works__service", "works__employee") if self.action == "retrieve" else qs
+        if self.action == "list":
+            works = RequestWork.objects.only("request_id", "quantity", "agreed_unit_price")
+            return qs.select_related("contract__payment_order").prefetch_related(Prefetch("works", queryset=works))
+        if self.action == "retrieve":
+            return qs.select_related("contract__payment_order").prefetch_related("works__service", "works__employee")
+        return qs
 
     def perform_update(self, serializer):
         with transaction.atomic():
@@ -134,7 +152,8 @@ class AdvertisingRequestViewSet(StaffModelViewSet):
     def perform_destroy(self, instance):
         with transaction.atomic():
             lock_requests(instance.pk)
-            require_editable(instance.pk)
+            if Contract.objects.filter(request_id=instance.pk).exists():
+                raise serializers.ValidationError("Сначала удалите договор по этой заявке.")
             super().perform_destroy(instance)
 
 
@@ -186,7 +205,12 @@ class ContractViewSet(StaffModelViewSet):
         raise serializers.ValidationError("Подписанный договор не изменяется. Создайте новую заявку.")
 
     def perform_destroy(self, instance):
-        raise serializers.ValidationError("Подписанный договор и история заказов не удаляются.")
+        with transaction.atomic():
+            lock_requests(instance.request_id)
+            contract = get_object_or_404(Contract.objects.select_for_update(), pk=instance.pk)
+            if PaymentOrder.objects.filter(contract_id=contract.pk).exists():
+                raise serializers.ValidationError("Сначала удалите платёжное поручение по этому договору.")
+            super().perform_destroy(contract)
 
 
 class PaymentOrderViewSet(StaffModelViewSet):
@@ -199,7 +223,7 @@ class PaymentOrderViewSet(StaffModelViewSet):
         with transaction.atomic():
             contract = serializer.validated_data["contract"]
             lock_requests(contract.request_id)
-            contract = Contract.objects.select_for_update().get(pk=contract.pk)
+            contract = get_object_or_404(Contract.objects.select_for_update(), pk=contract.pk)
             if PaymentOrder.objects.filter(contract_id=contract.pk).exists():
                 raise serializers.ValidationError("Для договора уже выставлено поручение.")
             total = validate_payment(contract, serializer.validated_data["issued_at"])
@@ -207,7 +231,7 @@ class PaymentOrderViewSet(StaffModelViewSet):
 
     def perform_update(self, serializer):
         with transaction.atomic():
-            order = PaymentOrder.objects.select_for_update().get(pk=serializer.instance.pk)
+            order = get_object_or_404(PaymentOrder.objects.select_for_update(), pk=serializer.instance.pk)
             if order.paid_at is not None:
                 raise serializers.ValidationError("Оплаченное поручение изменять нельзя.")
             contract = serializer.validated_data.get("contract", order.contract)
@@ -218,9 +242,8 @@ class PaymentOrderViewSet(StaffModelViewSet):
 
     def perform_destroy(self, instance):
         with transaction.atomic():
-            order = PaymentOrder.objects.select_for_update().get(pk=instance.pk)
-            refuse_paid_delete(order)
-            order.delete()
+            order = get_object_or_404(PaymentOrder.objects.select_for_update(), pk=instance.pk)
+            super().perform_destroy(order)
 
     @action(detail=True, methods=["post"], url_path="mark-paid", permission_classes=[StaffWritePermission])
     def mark_paid(self, request, pk=None):
@@ -229,12 +252,21 @@ class PaymentOrderViewSet(StaffModelViewSet):
         data = MarkPaidSerializer(data=request.data)
         data.is_valid(raise_exception=True)
         with transaction.atomic():
-            order = PaymentOrder.objects.select_for_update().get(pk=self.get_object().pk)
+            order = get_object_or_404(PaymentOrder.objects.select_for_update(), pk=self.get_object().pk)
             if order.paid_at is not None:
                 raise serializers.ValidationError("Платёж уже отмечен оплаченным.")
             date_paid = data.validated_data["paid_at"]
             if date_paid < order.issued_at:
                 raise serializers.ValidationError({"paid_at": "Оплата не может быть раньше выставления поручения."})
             order.paid_at = date_paid
+            order.save(update_fields=["paid_at"])
+        return Response(PaymentOrderSerializer(order).data)
+
+    @action(detail=True, methods=["post"], url_path="unmark-paid")
+    def unmark_paid(self, request, pk=None):
+        order_id = self.get_object().pk
+        with transaction.atomic():
+            order = get_object_or_404(PaymentOrder.objects.select_for_update(), pk=order_id)
+            order.paid_at = None
             order.save(update_fields=["paid_at"])
         return Response(PaymentOrderSerializer(order).data)

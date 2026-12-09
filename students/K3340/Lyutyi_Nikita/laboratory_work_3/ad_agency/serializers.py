@@ -6,7 +6,11 @@ from .models import (
     Advertiser, AdvertisingRequest, AdvertisingService, Contract, Employee,
     Material, MaterialUsageNorm, PaymentOrder, RequestWork, ServiceCategory,
 )
-from .services import request_total
+from .services import line_total, works_total
+
+
+class AccessSerializer(serializers.Serializer):
+    can_write = serializers.BooleanField()
 
 
 class AdvertiserSerializer(serializers.ModelSerializer):
@@ -146,9 +150,13 @@ class RequestWorkSerializer(serializers.ModelSerializer):
 class RequestWorkNestedSerializer(RequestWorkSerializer):
     service = AdvertisingServiceSerializer(read_only=True)
     employee = EmployeeSerializer(read_only=True)
+    cost = serializers.SerializerMethodField()
 
     class Meta(RequestWorkSerializer.Meta):
-        fields = ["id", "service", "employee", "quantity", "agreed_unit_price"]
+        fields = ["id", "service", "employee", "quantity", "agreed_unit_price", "cost"]
+
+    def get_cost(self, obj) -> str:
+        return str(line_total(obj))
 
 
 class AdvertisingRequestSerializer(serializers.ModelSerializer):
@@ -169,15 +177,33 @@ class AdvertisingRequestSerializer(serializers.ModelSerializer):
         return attrs
 
 
-class AdvertisingRequestNestedSerializer(AdvertisingRequestSerializer):
-    works = RequestWorkNestedSerializer(many=True, read_only=True)
+class AdvertisingRequestSummarySerializer(AdvertisingRequestSerializer):
     total = serializers.SerializerMethodField()
+    status = serializers.SerializerMethodField()
+    contract_id = serializers.IntegerField(source="contract.pk", read_only=True, default=None)
+    payment_order_id = serializers.IntegerField(source="contract.payment_order.pk", read_only=True, default=None)
 
     class Meta(AdvertisingRequestSerializer.Meta):
-        fields = AdvertisingRequestSerializer.Meta.fields + ["works", "total"]
+        fields = AdvertisingRequestSerializer.Meta.fields + ["total", "status", "contract_id", "payment_order_id"]
 
-    def get_total(self, obj):
-        return str(request_total(obj.pk))
+    def get_total(self, obj) -> str:
+        return str(works_total(obj.works.all()))
+
+    def get_status(self, obj) -> str:
+        contract = getattr(obj, "contract", None)
+        if contract is None:
+            return "new"
+        order = getattr(contract, "payment_order", None)
+        if order is None:
+            return "contracted"
+        return "completed" if order.paid_at is not None else "awaiting_payment"
+
+
+class AdvertisingRequestNestedSerializer(AdvertisingRequestSummarySerializer):
+    works = RequestWorkNestedSerializer(many=True, read_only=True)
+
+    class Meta(AdvertisingRequestSummarySerializer.Meta):
+        fields = AdvertisingRequestSummarySerializer.Meta.fields + ["works"]
 
 
 class AdvertiserDetailSerializer(AdvertiserSerializer):
