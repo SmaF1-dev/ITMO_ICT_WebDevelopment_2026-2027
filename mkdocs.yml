@@ -9,6 +9,7 @@ nav:
   - Лабораторная работа №1: lr1/report.md
   - Лабораторная работа №2: lr2/report.md
   - Лабораторная работа №3: lr3/report.md
+  - Лабораторная работа №4: lr4/report.md
 
 markdown_extensions:
   - admonition
