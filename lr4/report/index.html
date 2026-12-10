@@ -1,0 +1,917 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../../lr3/report/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Лабораторная работа №4 - Веб-программирование — Лютый Никита, K3340</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#no4" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="Веб-программирование — Лютый Никита, K3340" class="md-header__button md-logo" aria-label="Веб-программирование — Лютый Никита, K3340" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Веб-программирование — Лютый Никита, K3340
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Лабораторная работа №4
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Веб-программирование — Лютый Никита, K3340" class="md-nav__button md-logo" aria-label="Веб-программирование — Лютый Никита, K3340" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Веб-программирование — Лютый Никита, K3340
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr1/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Лабораторная работа №1
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr2/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Лабораторная работа №2
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lr3/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Лабораторная работа №3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Лабораторная работа №4
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Лабораторная работа №4
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цель
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-vuejs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практическая работа 4.2. Введение во Vue.js
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-cors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практическая работа 4.3. CORS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как устроен клиент
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Учётная запись
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Рекламодатели
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Заявки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Договоры и платежи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Прайс-лист и нормы расхода
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Материалы и сотрудники
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отчёты
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запуск и проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результат
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Цель
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#42-vuejs" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практическая работа 4.2. Введение во Vue.js
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#43-cors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Практическая работа 4.3. CORS
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Как устроен клиент
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Учётная запись
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Рекламодатели
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Заявки
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Договоры и платежи
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#-" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Прайс-лист и нормы расхода
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Материалы и сотрудники
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Отчёты
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Запуск и проверка
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Результат
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="no4">Лабораторная работа №4. Клиент рекламного агентства «Луч»</h1>
+<p><strong>Выполнил</strong> Лютый Никита, группа K3340, Университет ИТМО.<br />
+<strong>Вариант 8</strong>. Рекламное агентство «Луч».</p>
+<h2 id="_1">Цель</h2>
+<p>Разработать клиентскую часть для сотрудника рекламного агентства. Через неё можно вести заявки, оформлять договоры, отмечать оплату, обновлять справочники и получать отчёты. Клиент работает с API на Django REST Framework из <a href="../../lr3/report/">лабораторной работы №3</a>.</p>
+<h2 id="42-vuejs">Практическая работа 4.2. Введение во Vue.js</h2>
+<p>Маршрут <code>/hi</code> открывает первый компонент, а <code>/warriors</code> показывает форму и список персонажей. Vue Router выводит нужную страницу внутри <code>RouterView</code>. Форма хранит значения полей через <code>v-model</code> и при отправке передаёт их родительской странице через событие.</p>
+<p>Страница загружает профессии, навыки и персонажей из учебного Django API. При создании персонажа клиент отправляет имя, уровень и идентификаторы выбранных записей. После успешного ответа персонаж появляется в списке. Данные сохраняются на сервере и остаются доступны после перезагрузки страницы.</p>
+<p><img alt="Первый компонент по адресу /hi" src="../images/practice-4-2-hi.png" /></p>
+<p><img alt="Форма и список персонажей по адресу /warriors" src="../images/practice-4-2-warriors.png" /></p>
+<p>Команды запуска приведены в <a href="https://github.com/SmaF1-dev/ITMO_ICT_WebDevelopment_2026-2027/blob/3972150904ec591addd0301291e63a198f94bb07/students/K3340/Lyutyi_Nikita/laboratory_work_4/practice_4_2/README.md">README практики 4.2</a>.</p>
+<h2 id="43-cors">Практическая работа 4.3. CORS</h2>
+<p>Клиент Vite работает на порту 5173, а Django на порту 8000. Origin включает схему, имя хоста и порт, поэтому браузер считает их разными источниками. В Django подключён <code>django-cors-headers</code>. Его middleware обрабатывает пути <code>/api/</code> и <code>/auth/</code> и разрешает запросы с <code>http://localhost:5173</code> и <code>http://127.0.0.1:5173</code>.</p>
+<p>Перед запросом с JSON и заголовком <code>Authorization</code> браузер отправляет предварительный запрос <code>OPTIONS</code>. В нём он указывает источник, будущий метод и заголовки. Сервер возвращает <code>Access-Control-Allow-Origin</code> для разрешённого источника. На снимке оба предварительных запроса вернули <code>200 OK</code>, но у запроса с порта 5174 нет заголовка разрешения. Браузер блокирует такой запрос.</p>
+<p><img alt="Ответы на предварительные запросы с разрешённого и другого портов" src="../images/practice-4-3-cors-preflight.png" /></p>
+<p>Проверочные команды приведены в <a href="https://github.com/SmaF1-dev/ITMO_ICT_WebDevelopment_2026-2027/blob/3972150904ec591addd0301291e63a198f94bb07/students/K3340/Lyutyi_Nikita/laboratory_work_4/practice_4_3/README.md">README практики 4.3</a>.</p>
+<h2 id="_2">Как устроен клиент</h2>
+<p>Клиент написан на Vue 3. Vite запускает сервер разработки и собирает приложение. Vue Router выбирает страницу по адресу, Vuetify предоставляет поля, кнопки, таблицы и диалоги, а Axios отправляет HTTP-запросы.</p>
+<table>
+<thead>
+<tr>
+<th>Файл в <code>laboratory_work_4/client</code></th>
+<th>Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.html</code>, <code>src/main.js</code></td>
+<td>Запуск Vue, подключение Vuetify и роутера, монтирование в элемент <code>#app</code>.</td>
+</tr>
+<tr>
+<td><code>src/App.vue</code>, <code>src/router.js</code></td>
+<td>Общее меню, выбор страницы и проверка входа перед переходом.</td>
+</tr>
+<tr>
+<td><code>src/api.js</code>, <code>src/auth.js</code></td>
+<td>Адрес сервера, передача токена, загрузка профиля и проверка права на запись.</td>
+</tr>
+<tr>
+<td><code>src/views/</code></td>
+<td>Экраны заявок, рекламодателей, документов, справочников, отчётов и учётной записи.</td>
+</tr>
+<tr>
+<td><code>src/components/RecordDialog.vue</code>, <code>src/components/DataGrid.vue</code></td>
+<td>Общий диалог для форм и подтверждений, общий компонент таблиц.</td>
+</tr>
+<tr>
+<td><code>src/useLoad.js</code>, <code>src/components/LoadStatus.vue</code></td>
+<td>Загрузка данных, сообщение об ошибке и повтор запроса.</td>
+</tr>
+</tbody>
+</table>
+<p>Когда страница загружает таблицу, Axios возвращает промис. <code>await</code> позволяет дождаться ответа внутри функции, пока браузер продолжает обрабатывать действия пользователя. Результат записывается в реактивное состояние, и Vue обновляет таблицу. Если запрос завершился ошибкой, страница показывает сообщение. Формы обновляют данные после подтверждения операции сервером.</p>
+<h2 id="_3">Учётная запись</h2>
+<p>Пользователь регистрируется по имени, электронной почте и паролю, затем входит с именем и паролем. В карточке можно изменить электронную почту, имя пользователя или пароль и выйти из системы.</p>
+<p>При входе Djoser выдаёт токен. Клиент сохраняет его в <code>sessionStorage</code> и добавляет заголовок <code>Authorization: Token &lt;токен&gt;</code> к запросам. Самостоятельно зарегистрированная учётная запись может просматривать данные. Сотрудник с флагом <code>is_staff</code> может также изменять их. Права проверяет API.</p>
+<p><img alt="Учётная запись сотрудника и действия с профилем" src="../images/lab4-01-account.png" /></p>
+<h2 id="_4">Рекламодатели</h2>
+<p>В справочнике можно найти рекламодателя по названию, добавить его и изменить данные. Карточка показывает заявки рекламодателя, дату подачи и контактные данные. Кнопка «Создать заявку» открывает форму с уже выбранным рекламодателем.</p>
+<p><img alt="Карточка рекламодателя со списком заявок" src="../images/lab4-02-advertiser.png" /></p>
+<h2 id="_5">Заявки</h2>
+<p>В списке доступны фильтры по рекламодателю, дате подачи и состоянию. Чтобы создать заявку, выберите рекламодателя и укажите контактное лицо, телефон и электронную почту.</p>
+<table>
+<thead>
+<tr>
+<th>Состояние</th>
+<th>Когда отображается</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Новая</td>
+<td>Договор ещё не оформлен.</td>
+</tr>
+<tr>
+<td>Договор заключён</td>
+<td>Договор оформлен, платёжное поручение ещё не выставлено.</td>
+</tr>
+<tr>
+<td>Ожидает оплаты</td>
+<td>Поручение выставлено, дата оплаты отсутствует.</td>
+</tr>
+<tr>
+<td>Выполнена</td>
+<td>Полная оплата подтверждена.</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Список заявок с суммами, состояниями и фильтрами" src="../images/lab4-03-requests.png" /></p>
+<p>До оформления договора в карточке можно добавлять, редактировать и удалять строки работ. Для каждой строки выбираются услуга и исполнитель, указываются объём и согласованная цена за единицу. Карточка показывает контакты исполнителя, стоимость строки, итог по заявке и потребность в материалах. Стоимость строки рассчитывается по согласованной цене, а потребность в материале по текущей норме расхода и объёму. После оформления договора строки работ защищены от изменения.</p>
+<p><img alt="Новая заявка со строкой работ, расходом материала и итогом" src="../images/lab4-04-request-draft.png" /></p>
+<h2 id="_6">Договоры и платежи</h2>
+<p>Из карточки заявки можно открыть её документы. Для оформления договора укажите номер, дату подписания и условия. Договор можно оформить по заявке с положительной стоимостью работ. При выставлении платёжного поручения укажите номер и дату, а сумму сервер возьмёт из заявки.</p>
+<p><img alt="Общий список договоров и платёжных поручений" src="../images/lab4-09-documents.png" /></p>
+<p>Для подтверждения полной оплаты укажите её дату. Заявка перейдёт в состояние «Выполнена» и попадёт в отчёты за подходящий период.</p>
+<p><img alt="Платёжное поручение до подтверждения оплаты" src="../images/lab4-06-payment-pending.png" /></p>
+<p><img alt="Платёжное поручение после подтверждения оплаты" src="../images/lab4-07-payment-confirmed.png" /></p>
+<p>Если оплату отметили ошибочно, используйте «Снять отметку об оплате». Поручение сохранится, заявка вернётся в состояние «Ожидает оплаты», а работа исчезнет из отчёта о выполненных работах. Если нужно удалить заявку с документами, сначала удалите поручение, затем договор и заявку. Строки работ удалятся вместе с заявкой.</p>
+<h2 id="-">Прайс-лист и нормы расхода</h2>
+<p>Прайс-лист группирует услуги по категориям. Для услуги указываются название, единица измерения и текущая цена. Изменение текущей цены применяется при заполнении новых строк работ, а согласованная цена в существующих строках сохраняется. Если услуга уже использована в заявке, её единица измерения защищена от изменения.</p>
+<p><img alt="Прайс-лист с фильтром по категории" src="../images/lab4-05-price-list.png" /></p>
+<p>В карточке услуги можно добавить, изменить или удалить норму. Норма задаёт количество материала на единицу услуги. Например, при расходе 1 м² ткани на 1 м² печати для работы объёмом 2 м² понадобится 2 м² ткани.</p>
+<p><img alt="Карточка услуги с нормами расхода материалов" src="../images/lab4-10-service-material-norms.png" /></p>
+<h2 id="_7">Материалы и сотрудники</h2>
+<p>В справочнике материалов доступны поиск, добавление, изменение названия и единицы измерения. Сервер защищает единицу измерения материала, который уже входит в норму. В списке сотрудников хранятся имя, фамилия, телефон и электронная почта исполнителя.</p>
+<p><img alt="Справочник материалов" src="../images/lab4-11-materials.png" /></p>
+<p><img alt="Справочник сотрудников" src="../images/lab4-12-employees.png" /></p>
+<p>Удаление записи из справочника требует подтверждения. Сервер отклонит удаление, если на запись ссылаются другие данные. Например, перед удалением материала удалите его нормы расхода.</p>
+<h2 id="_8">Отчёты</h2>
+<table>
+<thead>
+<tr>
+<th>Вид отчёта</th>
+<th>Как отбираются данные</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Выполненные работы</td>
+<td>По дате полной оплаты. Видны рекламодатель, код и название услуги, фамилия исполнителя и стоимость.</td>
+</tr>
+<tr>
+<td>Платёжные поручения</td>
+<td>По дате выставления. Видны рекламодатель, услуги, сумма и состояние оплаты.</td>
+</tr>
+<tr>
+<td>Заявки рекламодателей</td>
+<td>По выбранному рекламодателю и дате заключения договора.</td>
+</tr>
+<tr>
+<td>Заявки по исполнителям</td>
+<td>По дате полной оплаты. Заявка учитывается для сотрудника один раз, даже если у него несколько строк работ.</td>
+</tr>
+<tr>
+<td>Стоимость работ за квартал</td>
+<td>По дате полной оплаты. Видны число заявок и стоимость работ по исполнителям, а также общий итог. Если оставить год и квартал пустыми, сервер возьмёт последний завершённый квартал.</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Выполненные работы с датами оплаты и стоимостью" src="../images/lab4-08-completed-work-report.png" /></p>
+<p><img alt="Квартальный отчёт по исполнителям и общий итог" src="../images/lab4-13-quarterly-report.png" /></p>
+<h2 id="_9">Запуск и проверка</h2>
+<p>Нужны Node.js 22.12 или новее, Python 3.13 и Docker. При первом запуске настройте зависимости и PostgreSQL по <a href="https://github.com/SmaF1-dev/ITMO_ICT_WebDevelopment_2026-2027/blob/3972150904ec591addd0301291e63a198f94bb07/students/K3340/Lyutyi_Nikita/laboratory_work_4/client/README.md">инструкции клиента</a>. Команды ниже выполняются в двух терминалах PowerShell, каждый открыт в корне репозитория.</p>
+<p>В первом терминале запустите сервер.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">students</span><span class="p">/</span><span class="n">K3340</span><span class="p">/</span><span class="n">Lyutyi_Nikita</span><span class="p">/</span><span class="n">laboratory_work_3</span>
+<span class="n">docker</span> <span class="n">compose</span> <span class="n">up</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-wait</span> <span class="n">postgres</span>
+<span class="p">&amp;</span> <span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">migrate</span>
+<span class="p">&amp;</span> <span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">seed_demo</span>
+<span class="p">&amp;</span> <span class="p">.\</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">python</span><span class="p">.</span><span class="n">exe</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">runserver</span> <span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">8000</span>
+</code></pre></div>
+<p>Если учётной записи сотрудника ещё нет, выполните <code>&amp; .\venv\Scripts\python.exe manage.py createsuperuser</code> из папки ЛР3 в отдельном терминале.</p>
+<p>Во втором терминале запустите клиент.</p>
+<div class="highlight"><pre><span></span><code><span class="nb">cd </span><span class="n">students</span><span class="p">/</span><span class="n">K3340</span><span class="p">/</span><span class="n">Lyutyi_Nikita</span><span class="p">/</span><span class="n">laboratory_work_4</span><span class="p">/</span><span class="n">client</span>
+<span class="n">npm</span><span class="p">.</span><span class="n">cmd</span> <span class="n">ci</span>
+<span class="n">npm</span><span class="p">.</span><span class="n">cmd</span> <span class="n">run</span> <span class="n">dev</span>
+</code></pre></div>
+<p>Откройте <a href="http://127.0.0.1:5173">клиент на порту 5173</a>. Для проверки создайте заявку, добавьте работу, оформите договор, выставьте поручение и подтвердите оплату. В карточке должно отобразиться состояние «Выполнена», а работа должна появиться в отчёте. Затем снимите отметку об оплате и проверьте, что состояние вернулось к «Ожидает оплаты», а строка пропала из отчёта выполненных работ.</p>
+<p>Автоматическая проверка включает 28 тестов API, проверку миграций Django, 7 тестов учебных API, проверку предварительных запросов CORS и сборки лабораторного клиента и практики 4.2.</p>
+<h2 id="_10">Результат</h2>
+<p>Клиент на Vue подключён к API лабораторной работы №3. Из карточки заявки сотрудник может пройти весь процесс от добавления работ до подтверждения оплаты, а результаты доступны в пяти отчётах.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
